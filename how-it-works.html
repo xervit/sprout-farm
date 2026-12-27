@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | sprout</title>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap" as="style">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,100..400&display=swap");
+
+@layer reset, theme, base, components, utilities;
+
+@layer reset {
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-size: 10px; }
+}
+
+@layer theme {
+  :root {
+    --font-serif: "Fraunces", Georgia, serif;
+    --font-mono: "Fragment Mono", monospace;
+    --font-weight-body: 360;
+    --font-width-body: 90%;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+
+    /* colours */
+    --color-sky: #aad1ee;
+    --color-dawn: #badcf7;
+    --color-mist: #c4dcee;
+    --color-cloud: #d1e5f4;
+    --color-stone: #dad9d2;
+    --color-chalk: #f5f4ed;
+    --color-moss: #5d5d49;
+    --color-slate: #30301a;
+    --color-bark: #373710;
+    --color-shade: #1d1f11;
+    --color-night: #161605;
+    --color-fern: #37a46d;
+    --color-ember: #c32e2e;
+
+    --color-text: var(--color-chalk);
+    --color-background: var(--color-night);
+
+    /* fluid unit */
+    --unit: calc(1 * max(1px, min(.0661376vw, .124069svh)));
+    --icon-unit: calc(1 * max(1px, min(.0661376vw, .124069svh)));
+    --field-unit: calc(1 * max(1px, min(.0661376vw, .124069svh)));
+    --fab-unit: calc(1 * max(1px, min(.0661376vw, .124069svh)));
+    --radius-sm: calc(8 * max(1px, min(.0661376vw, .124069svh)));
+    --radius-md: calc(12 * max(1px, min(.0661376vw, .124069svh)));
+    --radius-lg: calc(16 * max(1px, min(.0661376vw, .124069svh)));
+    --header-height: calc(108 * max(1px, min(.0661376vw, .124069svh)));
+    --viewport-height: 100vh;
+
+    --z-scrollbar: 1;
+    --z-menu: 3;
+    --z-glass: 4;
+    --z-gl: 5;
+    --z-header: 6;
+    --z-progress: 8;
+    --z-loader: 12;
+    --z-cover: 10;
+    --z-skip-link: 11;
+
+    --io2: cubic-bezier(.45,0,.55,1);
+    --o3: cubic-bezier(.33,1,.68,1);
+    --o4: cubic-bezier(.25,1,.5,1);
+    --o6: cubic-bezier(.19,1,.22,1);
+  }
+}
+
+@layer base {
+  html { font-size: 10px; }
+  body {
+    font-family: var(--font-serif);
+    font-size: calc(16 * max(1px, min(.0661376vw, .124069svh)));
+    font-weight: var(--font-weight-body);
+    font-stretch: var(--font-width-body);
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    background-color: var(--color-shade);
+    background-image: none;
+    min-height: var(--viewport-height);
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+  }
+  @supports (block-size: 100dvh) { :root { --viewport-height: 100dvh; } }
+
+  .txt-h1, .txt-h2l, .txt-h2, .txt-h3, .txt-h4, .txt-pl, .txt-pm {
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-body);
+    font-style: normal;
+    font-stretch: var(--font-width-body);
+    letter-spacing: -0.03em;
+    text-transform: none;
+  }
+  .txt-h1 { font-size: calc(160 * var(--unit)); line-height: .92; }
+  .txt-h2l { font-size: calc(64 * var(--unit)); line-height: .92; }
+  .txt-h2 { font-size: calc(48 * var(--unit)); line-height: .95; }
+  .txt-h3 { font-size: calc(24 * var(--unit)); line-height: 1.1; }
+  .txt-h4 { font-size: calc(20 * var(--unit)); line-height: 1.1; }
+  .txt-pl { font-size: calc(16 * var(--unit)); line-height: 1.2; }
+  .txt-pm { font-size: calc(14 * var(--unit)); line-height: 1.2; }
+  .txt-ll, .txt-lm, .txt-ls {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-weight: 400;
+    font-stretch: 100%;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    vertical-align: bottom;
+  }
+  .txt-ll { font-size: calc(14 * var(--unit)); }
+  .txt-lm { font-size: calc(12 * var(--unit)); }
+  .txt-ls { font-size: calc(10 * var(--unit)); }
+
+  @media (max-width:1200px) { .txt-h1 { font-size: 14vw; } }
+  @media (max-width:1200px) and (min-aspect-ratio:400/800) { .txt-h1 { font-size: 7svh; } }
+}
+
+@layer utilities {
+  .txt-light { --color-text: var(--color-chalk); color: var(--color-text); }
+  .txt-muted { --color-text: var(--color-stone); color: var(--color-text); }
+  .txt-dark  { --color-text: var(--color-bark);  color: var(--color-text); }
+  .txt-blue  { --color-text: var(--color-sky);   color: var(--color-text); }
+  .bg-dark  { --color-background: var(--color-night); background-color: var(--color-background); background-image: url("assets/hero-bg.jpg"); background-repeat: repeat; background-size: auto; }
+  .bg-light { --color-background: var(--color-chalk); background-color: var(--color-background); background-image: none; }
+}
+
+@layer components {
+  /* outer dark frame + rounded inner page card */
+  #main { flex: 1; min-block-size: 0; }
+  .page_ {
+    position: relative;
+    display: block;
+    overflow-x: clip;
+    overflow-y: visible;
+    overflow-wrap: anywhere;
+    text-align: start;
+    scrollbar-gutter: stable;
+    scroll-padding-block-start: var(--header-height);
+    block-size: 100%;
+  }
+  .page {
+    display: flow-root;
+    overflow: clip;
+    min-block-size: 100%;
+    padding-block-start: var(--header-height);
+  }
+
+
+  /* empty sections for later parts */
+  section { position: relative; isolation: isolate; min-height: 100svh; display: grid; align-items: center; justify-content: center; }
+
+  /* ---- placeholder page content ---- */
+  .page-placeholder {
+    background: var(--color-night);
+    color: var(--color-sky);
+    border-radius: var(--radius-lg);
+    margin: calc(12 * var(--unit));
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+  }
+  .page-placeholder .txt-lm { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: -.03em; }
+
+  /* ---- text page ---- */
+  .page-text-wrap {
+    background: var(--color-night);
+    padding: calc(160 * var(--unit)) calc(16 * var(--unit)) calc(140 * var(--unit));
+  }
+  .page-text {
+    max-width: 760px;
+    margin: 0 auto;
+    color: var(--color-chalk);
+    font-family: var(--font-serif);
+    font-size: calc(18 * var(--unit));
+    line-height: 1.5;
+  }
+  .page-text h1 {
+    font-family: var(--font-serif);
+    font-size: calc(64 * var(--unit));
+    color: var(--color-sky);
+    text-align: center;
+    margin-bottom: calc(48 * var(--unit));
+  }
+  .page-text h2 {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-size: calc(14 * var(--unit));
+    letter-spacing: .04em;
+    color: var(--color-sky);
+    margin: calc(56 * var(--unit)) 0 calc(16 * var(--unit));
+    border-top: 1px solid var(--color-slate);
+    padding-top: calc(24 * var(--unit));
+  }
+  .page-text h3, .page-text h4 {
+    font-family: var(--font-serif);
+    font-size: calc(22 * var(--unit));
+    color: var(--color-chalk);
+    margin-top: calc(24 * var(--unit));
+  }
+  .page-text p, .page-text li { color: var(--color-chalk); }
+  .page-text li { list-style: none; }
+  .page-text li::before {
+    content: "-";
+    color: var(--color-sky);
+    margin-right: calc(8 * var(--unit));
+    display: inline-block;
+  }
+  .page-text strong { color: var(--color-sky); }
+  .page-text .mono, .page-text th {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-size: calc(12 * var(--unit));
+    color: var(--color-stone);
+  }
+  .page-text table { width: 100%; border-collapse: collapse; }
+  .page-text td, .page-text th {
+    padding: calc(10 * var(--unit)) calc(12 * var(--unit));
+    text-align: left;
+    border-bottom: 1px solid var(--color-slate);
+  }
+  @media (max-width: 700px) {
+    .page-text-wrap {
+      padding: calc(120 * var(--unit)) calc(16 * var(--unit)) calc(140 * var(--unit));
+    }
+    .page-text { font-size: calc(16 * var(--unit)); }
+    .page-text h1 {
+      font-size: calc(40 * var(--unit));
+      margin-bottom: calc(32 * var(--unit));
+    }
+    .page-text h2 {
+      font-size: calc(13 * var(--unit));
+      margin: calc(40 * var(--unit)) 0 calc(12 * var(--unit));
+      padding-top: calc(16 * var(--unit));
+    }
+    .page-text h3, .page-text h4 { font-size: calc(18 * var(--unit)); }
+    .page-text .mono, .page-text th { font-size: calc(11 * var(--unit)); }
+    .page-text td, .page-text th {
+      padding: calc(8 * var(--unit)) calc(10 * var(--unit));
+    }
+  }
+
+  /* ---- page transition overlay ---- */
+  #page-fade {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-loader);
+    background: var(--color-night);
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity .3s var(--io2);
+  }
+  /* ---- footer CTA (cream feature) ---- */
+  #cta {
+    background: var(--color-chalk);
+    color: var(--color-bark);
+    border-radius: var(--radius-lg);
+    min-height: auto;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+  }
+  #cta-feature {
+    display: grid;
+    align-items: center;
+    gap: clamp(calc(40 * var(--unit)), 4.4444vw, calc(64 * var(--unit)));
+    inline-size: 100%;
+    max-inline-size: calc(1280 * var(--unit));
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+    padding-inline-start: calc(5.55556vw);
+    padding-inline-end: calc(5.55556vw);
+    padding-block-start: calc(112 * var(--unit));
+    padding-block-end: calc(112 * var(--unit));
+    grid-template-columns: minmax(0, 410fr) minmax(0, 616.47fr);
+  }
+  #cta-content {
+    display: grid;
+    justify-self: end;
+    justify-items: center;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: calc(410 * var(--unit));
+  }
+  #cta-heading {
+    position: relative;
+    inline-size: calc(310 * var(--unit));
+    font-size: calc(80.81 * var(--unit));
+    line-height: .72;
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-body);
+    font-stretch: var(--font-width-body);
+    letter-spacing: -.03em;
+    max-inline-size: 100%;
+  }
+  .footer-heading-line {
+    display: block;
+    overflow-wrap: anywhere;
+    white-space: nowrap;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding-inline-start: var(--l-x, 0);
+  }
+  #cta-heading .footer-heading-line:nth-child(1) { --l-x: calc(50 * var(--unit)); }
+  #cta-heading .footer-heading-line:nth-child(2) { --l-x: 0; }
+  #cta-heading .footer-heading-line:nth-child(3) { --l-x: calc(180 * var(--unit)); }
+  #cta-content .button { margin-block-start: calc(40 * var(--unit)); }
+  #cta-image {
+    position: relative;
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: calc(616.47 * var(--unit));
+  }
+  #cta-image > img {
+    display: block;
+    block-size: auto;
+    inline-size: 100%;
+    mix-blend-mode: multiply;
+    mask-image: radial-gradient(closest-side, #000 75%, transparent 100%);
+    -webkit-mask-image: radial-gradient(closest-side, #000 75%, transparent 100%);
+  }
+
+  #footer-video {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  #footer-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .5);
+    pointer-events: none;
+  }
+  #footer-nav { z-index: 1; }
+  @media print, (forced-colors: active) {
+    #footer-video { display: none; }
+  }
+  /* ---- footer ---- */
+  #footer {
+    background: var(--color-chalk);
+    color: var(--color-bark);
+    border-radius: 0;
+    padding-inline: calc(12 * var(--unit));
+  }
+  #footer-end {
+    display: grid;
+    grid-template-rows: minmax(min-content, 1fr) auto;
+    min-block-size: var(--viewport-height);
+    padding-block-start: calc(12 * var(--unit));
+  }
+  #footer-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: clip;
+    background-color: var(--color-night);
+    background-image: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5));
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--color-sky);
+    transition: color .3s linear;
+  }
+  #footer-nav {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: calc(12 * var(--unit));
+    padding: calc(5.55556vw);
+  }
+  #footer-logo {
+    position: relative;
+    display: block;
+    inline-size: calc(481.02 * var(--unit));
+    max-inline-size: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+  .footer-wordmark {
+    display: block;
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-body);
+    font-stretch: var(--font-width-body);
+    letter-spacing: -.03em;
+    line-height: 1;
+    font-size: calc(210 * var(--unit));
+    margin-block-start: calc(-76 * var(--unit));
+    color: currentColor;
+    white-space: nowrap;
+  }
+  #footer-links, #footer-social {
+    display: grid;
+    justify-items: start;
+    gap: calc(16 * var(--unit));
+    padding-block-start: calc(46 * var(--unit));
+  }
+  #footer-links a, #footer-social a, #footer-bottom a {
+    position: relative;
+    display: block;
+    inline-size: fit-content;
+    text-decoration: none;
+    color: inherit;
+  }
+  #footer-links a::after, #footer-social a::after, #footer-bottom a::after {
+    content: "";
+    position: absolute;
+    transform: scaleX(var(--u-s, 0));
+    transform-origin: var(--u-o, right) center;
+    pointer-events: none;
+    transition: transform .8s var(--o6);
+    background: currentColor;
+    block-size: 1px;
+    bottom: -.2em;
+    left: 0;
+    right: 0;
+  }
+  #footer-links a:hover, #footer-social a:hover, #footer-bottom a:hover {
+    --u-s: 1;
+    --u-o: left;
+  }
+  #footer-links a:focus-visible, #footer-social a:focus-visible, #footer-bottom a:focus-visible {
+    --u-s: 1;
+    --u-o: left;
+  }
+  #footer-clock {
+    white-space: nowrap;
+    padding-block-start: calc(46 * var(--unit));
+  }
+  #footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(32 * var(--unit));
+    min-block-size: calc(40 * var(--unit));
+    padding: calc(12 * var(--unit)) calc(5.55556vw);
+  }
+  #footer-bottom > p:first-child { margin-inline-end: auto; }
+  #footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(12 * var(--unit));
+  }
+  #footer-legal [data-cookie-manage] {
+    color: inherit;
+    font: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+    background: 0 0;
+    border: 0;
+    padding: 0;
+    text-align: start;
+  }
+  section .label {
+    font-family: var(--font-mono);
+    font-size: calc(12 * var(--unit));
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    opacity: 0.6;
+  }
+
+  /* ---- pill button + text roll hover ---- */
+  .button {
+    display: inline-flex;
+    color: var(--color-chalk);
+    background-color: var(--color-bark);
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 100vmax;
+    justify-content: center;
+    align-items: center;
+    min-block-size: max(calc(40 * var(--unit)), calc(44 * var(--unit)));
+    max-inline-size: 100%;
+    padding: calc(14 * var(--unit)) calc(20 * var(--unit));
+    line-height: 1.2;
+  }
+  .button:focus-visible { outline-color: var(--color-bark); }
+  .button-text {
+    position: relative;
+    display: block;
+    overflow: clip;
+  }
+  .button-text > span {
+    display: block;
+    transform: translate3d(0, var(--t-y, 0%), 0);
+    transition: transform .8s var(--o6);
+    will-change: transform;
+  }
+  .button-text > span[aria-hidden] {
+    position: absolute;
+    user-select: none;
+    top: 100%;
+    left: 0;
+    right: 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :where(a, button):where(:not(:disabled, [aria-disabled=true])):hover .button-text { --t-y: -100%; }
+  }
+  :where(a, button):where(:not(:disabled, [aria-disabled=true])):focus-visible .button-text { --t-y: -100%; }
+  @media (forced-colors: active) {
+    .button-text > span { will-change: auto; transition: none; transform: none; }
+  }
+
+  /* ---- header ---- */
+  #s-wordmark text { fill: var(--color-sky); }
+  #h-menu { position: relative; }
+  .pill { opacity: 0; transition: opacity .8s var(--o6) .5s; }
+  #h {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: calc(16 * var(--unit));
+    padding: calc(33 * var(--unit)) calc(34 * var(--unit)) calc(33 * var(--unit)) calc(32 * var(--unit));
+    color: var(--color-sky);
+    --n-toggle: 2.91667vw;
+    --z-header: 6;
+    z-index: var(--z-header);
+  }
+  @media (max-width: 700px) {
+    #h { padding-inline: 24px; padding-block: calc(24 * var(--unit)); --n-toggle: 10.5vw; }
+    #h-name { inline-size: calc(80 * var(--unit)); }
+  }
+  #h-name {
+    position: relative;
+    z-index: var(--z-header);
+    inline-size: calc(90 * var(--unit));
+    flex-shrink: 0;
+    color: inherit;
+  }
+  #h-name:before {
+    content: "";
+    position: absolute;
+    inset: calc(-24 * var(--unit));
+    border-radius: calc(24 * var(--unit));
+  }
+  .wordmark {
+    display: block;
+    width: calc(90 * var(--unit));
+    height: calc(40.5 * var(--unit));
+    fill: currentColor;
+  }
+  #h-actions { display: flex; align-items: center; gap: calc(24 * var(--unit)); }
+  #h-links {
+    display: flex;
+    align-items: center;
+    gap: calc(24 * var(--unit));
+    opacity: 1;
+    visibility: visible;
+    color: var(--color-sky);
+    transition: opacity .3s var(--io2), visibility 0s;
+  }
+  #h-links a { text-decoration: none; color: inherit; display: block; white-space: nowrap; }
+  #h-actions:has(#h-menu[open]:not(.menu-closing)) #h-links {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition-delay: 0s, .3s;
+  }
+  header:has(#h-menu[open]) { color: var(--color-bark); }
+
+  /* ---- round menu button (glass bubble) ---- */
+  #h-toggle {
+    position: relative;
+    z-index: var(--z-header);
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--n-toggle) - 2px);
+    block-size: calc(var(--n-toggle) - 2px);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    list-style: none;
+    color: color-mix(in srgb, var(--color-sky), var(--color-bark) var(--g-fill, 0%));
+    opacity: var(--g-entrance, 1);
+  }
+  #h-toggle::-webkit-details-marker { display: none; }
+  .glass { border-radius: 50%; }
+  .glass:before, .glass:after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .glass:before {
+    background: var(--color-night);
+    border: 1px solid var(--color-sky);
+    box-shadow: none;
+    backdrop-filter: none;
+    background-image: none;
+  }
+  .glass:after {
+    background: none;
+    opacity: 0;
+  }
+  .glass:before {
+    transition: border-color .2s var(--io2);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .glass:hover:before {
+      background: var(--color-night);
+      background-image: none;
+      border-color: var(--color-chalk);
+    }
+  }
+  .glass:focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px var(--color-bark);
+  }
+  #h-menu[open]:not(.menu-closing) .glass {
+    color: var(--color-bark);
+  }
+  #h-menu[open]:not(.menu-closing) .glass {
+    color: var(--color-bark);
+  }
+  #h-menu[open]:not(.menu-closing) .glass:before {
+    background: var(--color-cloud);
+    background-image: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  #h-menu[open]:not(.menu-closing) .glass:after { opacity: 0; }
+
+  .menu-icon {
+    position: absolute;
+    z-index: var(--z-header);
+    inline-size: max(calc(44 * var(--unit)), var(--n-toggle));
+    block-size: max(calc(44 * var(--unit)), var(--n-toggle));
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .menu-icon:before, .menu-icon:after {
+    content: "";
+    position: absolute;
+    inline-size: calc(var(--n-toggle) / 3);
+    block-size: calc(var(--n-toggle) / 21);
+    background: currentColor;
+    top: calc(50% - var(--n-toggle) / 42);
+    left: calc(50% - var(--n-toggle) / 6);
+    transition: transform .42s var(--io2);
+  }
+  .menu-icon:before {
+    transform: translate3d(0, calc(var(--n-toggle) * -3.8 / 42), 0) matrix(.81, -.504, 1.33, .672, 0, 0);
+  }
+  .menu-icon:after {
+    transform: translate3d(0, calc(var(--n-toggle) * 3.4 / 42), 0) matrix(.81, -.504, 1.33, .672, 0, 0);
+  }
+  #h-menu[open]:not(.menu-closing) .menu-icon:before { transform: translate(0, 0) rotate(45deg); }
+  #h-menu[open]:not(.menu-closing) .menu-icon:after  { transform: translate(0, 0) rotate(-45deg); }
+
+  /* ---- menu panel ---- */
+  #nav-backdrop {
+    position: fixed;
+    z-index: calc(var(--z-menu) - 1);
+    inset: 0;
+    pointer-events: none;
+    background: rgb(22, 22, 5, calc(64% * clamp(0, var(--menu-backdrop-p, 0), 1)));
+  }
+  #nav-backdrop:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(24px);
+    mask-image: linear-gradient(160deg, #0000, #00000029 25%, #00000080 50%, #000000d6 75%, #000);
+  }
+  #nav-viewport {
+    position: fixed;
+    z-index: var(--z-menu);
+    overflow: hidden;
+    pointer-events: none;
+    inset: 0;
+  }
+  #nav {
+    position: absolute;
+    inset: calc(12 * var(--unit));
+    padding: max(calc(83 * var(--unit)), calc(var(--n-toggle) + 34 * var(--unit))) calc(12 * var(--unit)) calc(12 * var(--unit));
+    border-radius: var(--radius-lg);
+    overflow: clip;
+    overscroll-behavior: none;
+    color: var(--color-bark);
+    background: var(--color-sky);
+    pointer-events: auto;
+    user-select: none;
+    line-height: 1;
+  }
+  #nav a, #h-links a { text-decoration: none; }
+  #nav-socials a { color: var(--color-bark); }
+
+  /* menu reveal transitions */
+  #nav {
+    clip-path: inset(0 0 0 0 round var(--radius-lg));
+  }
+  .menu-how { transition-delay: 0ms; }
+  .menu-story { transition-delay: 60ms; }
+  .menu-card {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .5s var(--io2) var(--d, 0ms), transform .5s var(--o3) var(--d, 0ms);
+  }
+  .menu-how { --d: 0ms; }
+  .menu-story { --d: 60ms; }
+  .menu-card img,
+  .menu-card video {
+    transform: scale(1.12);
+    transition: transform 1.2s var(--o6) var(--d, 0ms);
+  }
+  .menu-card-copy {
+    transform: translate3d(0, 110%, 0);
+    transition: transform .8s var(--o3) var(--d, 0ms);
+  }
+  .menu-link, #nav-socials {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .5s var(--io2) var(--d, 0ms), transform .5s var(--o3) var(--d, 0ms);
+  }
+  #nav-links li:nth-child(1) { --d: 120ms; }
+  #nav-links li:nth-child(2) { --d: 180ms; }
+  #nav-links li:nth-child(3) { --d: 240ms; }
+  #nav-links li:nth-child(4) { --d: 300ms; }
+  #nav-links li:nth-child(5) { --d: 360ms; }
+  #nav-socials { --d: 420ms; }
+  #h-menu[open]:not(.menu-closing) .menu-card,
+  #h-menu[open]:not(.menu-closing) .menu-link,
+  #h-menu[open]:not(.menu-closing) #nav-socials {
+    opacity: 1;
+    transform: none;
+  }
+  #h-menu[open]:not(.menu-closing) .menu-card img,
+  #h-menu[open]:not(.menu-closing) .menu-card video { transform: scale(1); }
+  #h-menu[open]:not(.menu-closing) .menu-card-copy { transform: translate3d(0, 0, 0); }
+  #nav-content {
+    display: grid;
+    grid-template-columns: minmax(0, calc(60vw - calc(32 * var(--unit))) ) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 3.33333vw;
+    block-size: 100%;
+  }
+  #nav-bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "how story";
+    grid-template-rows: minmax(0, 1fr);
+    gap: min(calc(12 * var(--unit)), var(--n-card-gap));
+    --n-card-gap: 1.11111vw;
+  }
+  .menu-card {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: clip;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+  .menu-card:focus-visible, .menu-card:has(:focus-visible) {
+    outline: 2px solid;
+    outline-offset: 4px;
+  }
+  .menu-how { grid-area: how; }
+  .menu-story { grid-area: story; }
+  .menu-card-link {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    inset: 0;
+    padding: min(calc(16 * var(--unit)), var(--n-card-pad));
+    color: var(--color-sky);
+    background: var(--color-bark);
+    border-radius: inherit;
+    --n-card-pad: 1.11111vw;
+  }
+  .menu-card img,
+  .menu-card video {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: var(--img-x, 50%) var(--img-y, 50%);
+  }
+  .menu-card-label {
+    position: relative;
+    z-index: 1;
+    display: block;
+    text-align: center;
+    padding-block-start: calc(8 * var(--unit));
+    padding-block-end: 1px;
+  }
+  .menu-card-mask { display: block; overflow: clip; }
+  .menu-card-copy {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--unit));
+    padding-block-end: calc(8.5 * var(--unit));
+  }
+  .menu-play {
+    flex-shrink: 0;
+    width: calc(12 * var(--icon-unit));
+    height: calc(12 * var(--icon-unit));
+  }
+  .menu-card-underline {
+    position: absolute;
+    overflow: hidden;
+    pointer-events: none;
+    block-size: 1px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+  .menu-card-underline:before, .menu-card-underline:after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+    inset: 0;
+    transition: transform 1s var(--o6);
+    will-change: transform;
+  }
+  .menu-card-underline:before {
+    transform: translate3d(var(--u-a, 0%), 0, 0);
+    transition-delay: var(--u-d, .1s);
+  }
+  .menu-card-underline:after {
+    transform: translate3d(var(--u-b, -102%), 0, 0);
+    transition-delay: calc(.1s - var(--u-d, .1s));
+  }
+  .menu-card-link:hover .menu-card-underline,
+  .menu-card-link:focus-visible .menu-card-underline {
+    --u-a: 102%; --u-b: 0%; --u-d: 0s;
+  }
+  #h-menu[open]:not(.menu-closing) .menu-card-underline {
+    animation: menu-underline-reveal 1s var(--o6) .2s both;
+  }
+  @keyframes menu-underline-reveal {
+    0% { clip-path: inset(0 100% 0 0); }
+    100% { clip-path: inset(0 0 0 0); }
+  }
+
+  #nav-directory {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4.44444vw;
+    padding: calc(18 * var(--unit)) calc(12 * var(--unit)) calc(16 * var(--unit)) 0;
+  }
+  #nav-links {
+    display: grid;
+    list-style: none;
+    padding-left: 0;
+    gap: .925903vw;
+    font-family: var(--font-serif);
+    font-size: calc(48 * var(--unit));
+    font-weight: 360;
+    font-stretch: 90%;
+    letter-spacing: -.03em;
+    line-height: .95;
+  }
+  #nav-links li { list-style: none; padding-left: 0; }
+  .menu-link {
+    position: relative;
+    font-variant-ligatures: none;
+    color: inherit;
+    text-decoration: none;
+  }
+  button.menu-link {
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  #nav-socials {
+    display: grid;
+    gap: calc(19 * var(--unit));
+  }
+  #nav-socials p {
+    font-family: var(--font-mono);
+    font-size: calc(10 * var(--unit));
+    text-transform: uppercase;
+    letter-spacing: -.03em;
+    line-height: 1;
+  }
+  #nav-socials ul {
+    display: grid;
+    gap: calc(12 * var(--unit));
+    font-family: var(--font-serif);
+    font-size: calc(24 * var(--unit));
+    line-height: 1.1;
+    letter-spacing: -.03em;
+  }
+  #nav-socials li { list-style: none; }
+
+  @media (max-width: 700px) {
+    #nav-content { grid-template-columns: 655fr 341fr; }
+    #nav-directory { flex-direction: row; gap: calc(24 * var(--unit)); }
+    #nav-links { font-size: calc(28 * var(--unit)); font-feature-settings: "ss06" 1; }
+    #nav-bento { grid-template-columns: 1fr; grid-template-areas: "how" "story" ; }
+  }
+}
+  /* ---- floating pill ---- */
+  #fab {
+    position: fixed;
+    z-index: var(--z-header);
+    inline-size: 196px;
+    block-size: 46px;
+    border-radius: 1000px;
+    left: 50%;
+    bottom: calc(40 * var(--fab-unit) + env(safe-area-inset-bottom, 0px));
+    translate: -50% 0;
+    pointer-events: none;
+    color: var(--color-sky);
+    font-size: 13px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: -.03em;
+    transition: opacity .35s var(--o3), translate .45s var(--o3), visibility .35s;
+  }
+  #fab.fab-hidden {
+    opacity: 0;
+    visibility: hidden;
+    translate: -50% 8px;
+  }
+  #fab-glass {
+    position: absolute;
+    inset: 0;
+    border-radius: 1000px;
+    background: color-mix(in srgb, var(--color-night) 55%, transparent);
+    backdrop-filter: blur(24px);
+    border: 1px solid #ffffff29;
+    pointer-events: auto;
+  }
+  #fab-links {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding-inline: 22px;
+    pointer-events: none;
+  }
+  .fab-action {
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    pointer-events: auto;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+  }
+  .fab-divider {
+    inline-size: 1px;
+    block-size: 14px;
+    background: color-mix(in srgb, var(--color-chalk) 40%, transparent);
+  }
+  .fab-action .button-text > span { transition: transform .35s var(--o6); }
+  .fab-action:hover .button-text,
+  .fab-action:focus-visible .button-text { --t-y: -100%; }
+  .fab-action:hover {
+    background-color: color-mix(in srgb, var(--color-sky) 22%, transparent);
+  }
+  .fab-action:focus-visible { outline: none; }
+  #fab:hover { color: var(--color-sky); }
+
+  /* ---- cookie preferences bar ---- */
+  #cookies { color: var(--color-sky); }
+  .cookie-notice {
+    position: fixed;
+    z-index: var(--z-header);
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--unit));
+    padding: 4px 4px 4px 16px;
+    border: 1px solid #f5f4ed1f;
+    border-radius: calc(32 * var(--unit));
+    background: color-mix(in srgb, var(--color-night) 60%, transparent);
+    backdrop-filter: blur(16px);
+    color: var(--color-sky);
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: calc(12 * var(--unit));
+    text-transform: uppercase;
+    letter-spacing: -.03em;
+    bottom: calc(27px + env(safe-area-inset-bottom, 0px));
+    right: calc(24 * var(--unit));
+    transition: opacity .22s var(--io2), transform .22s var(--io2), visibility .22s;
+  }
+  .cookie-notice > span {
+    border-inline-end: 1px solid #aad1ee4d;
+    padding-inline-end: 12px;
+  }
+  .cookie-notice button {
+    display: grid;
+    cursor: pointer;
+    place-items: center;
+    min-block-size: 44px;
+    padding-inline: 4px;
+    color: inherit;
+    font: inherit;
+    text-transform: inherit;
+    background: transparent;
+    border: 0;
+  }
+  .cookie-link {
+    border-block-end: 1px solid;
+    padding-block: 5px;
+  }
+  .cookie-okay {
+    background: var(--color-moss);
+    color: var(--color-sky);
+    border-radius: 24px;
+    min-inline-size: 64px;
+    padding-inline: 16px;
+  }
+  .cookie-notice[hidden] { display: none; }
+  .cookie-notice.cookie-hiding {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    visibility: hidden;
+  }
+  #cookies .button-text > span { transition: none; transform: none; }
+  @media print { #fab, #cookies { display: none; } }
+</style>
+</head>
+<body>
+  <!-- SVG sprite symbols -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute; color: var(--color-sky)">
+    <symbol id="s-wordmark" viewBox="0 0 450 203">
+      <text x="0" y="170" font-family="Fraunces" font-style="italic" font-weight="300" font-size="130" fill="#aad1ee">sprout</text>
+    </symbol>
+    <symbol id="s-play" viewBox="0 0 12 12">
+      <path d="M4 2L10 6L4 10Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="s-cutout" viewBox="0 0 360 360" fill="none">
+      <circle cx="180" cy="180" r="180" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="180" cy="180" r="172" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="164" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="156" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="148" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="140" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="132" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="124" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="116" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="108" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="100" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="92" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="84" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="76" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="68" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="60" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="52" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="44" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="36" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="28" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="20" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="180" cy="180" r="12" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+  </svg>
+
+  <main id="main">
+    <div class="page_" id="home">
+      <header id="h">
+        <a href="index.html" id="h-name" aria-label="Sprout home">
+          <svg class="wordmark" width="calc(450 * var(--icon-unit))"
+               height="calc(203 * var(--icon-unit))"
+               viewBox="0 0 450 203" fill="currentColor" aria-hidden="true">
+            <use href="#s-wordmark"></use>
+          </svg>
+        </a>
+        <div id="h-actions">
+          <nav id="h-links" class="txt-lm" aria-label="Quick navigation">
+            <a href="start-your-garden.html"><span class="button-text"><span>Start your garden</span><span aria-hidden="true">Start your garden</span></span></a>
+            <a href="how-it-works.html"><span class="button-text"><span>How it works</span><span aria-hidden="true">How it works</span></span></a>
+          </nav>
+          <details id="h-menu">
+            <summary id="h-toggle" class="glass" aria-label="Menu" aria-controls="nav">
+              <span class="menu-icon" aria-hidden="true"></span>
+            </summary>
+            <div id="nav-backdrop" aria-hidden="true"></div>
+            <div id="nav-viewport">
+              <nav id="nav" aria-label="Main navigation">
+                <div id="nav-content">
+                  <div id="nav-bento">
+                    <div class="menu-card menu-how">
+                      <a class="menu-card-link" href="how-it-works.html">
+                        <video data-menu-video muted loop playsinline preload="metadata" poster="assets/menu-1-poster.jpg" src="assets/video/menu-1.mp4" width="1280" height="720"></video>
+                        <span class="menu-card-label txt-lm">
+                          <span class="menu-card-mask">
+                            <span class="menu-card-copy">How it works
+                              <svg class="menu-play" width="calc(12 * var(--icon-unit))" height="calc(12 * var(--icon-unit))" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><use href="#s-play"></use></svg>
+                            </span>
+                          </span>
+                          <span class="menu-card-underline" aria-hidden="true"></span>
+                        </span>
+                      </a>
+                    </div>
+                    <div class="menu-card menu-story">
+                      <a class="menu-card-link" href="about.html">
+                        <img src="assets/menu-2.jpg" width="1280" height="720" alt="" loading="eager" fetchpriority="high" decoding="async" srcset="assets/menu-2.jpg" sizes="(max-width:700px) 45vw, 30vw">
+                        <span class="menu-card-label txt-lm">
+                          <span class="menu-card-mask">
+                            <span class="menu-card-copy">Our story
+                              <svg class="menu-play" width="calc(12 * var(--icon-unit))" height="calc(12 * var(--icon-unit))" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><use href="#s-play"></use></svg>
+                            </span>
+                          </span>
+                          <span class="menu-card-underline" aria-hidden="true"></span>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                  <div id="nav-directory">
+                    <ul id="nav-links" class="txt-h2">
+                      <li><a class="menu-link menu-text" href="about.html">Why sprout</a></li>
+                      <li><a class="menu-link menu-text" href="how-it-works.html">How it works</a></li>
+                      <li><a class="menu-link menu-text" href="faqs.html">FAQs</a></li>
+                      <li><a class="menu-link menu-text" href="seasonal-guide.html">Seasonal guide</a></li>
+                      <li><a class="menu-link menu-text" href="start-your-garden.html">Start your garden</a>
+                    </ul>
+                    <div id="nav-socials">
+                      <p class="txt-ll menu-text">Follow us</p>
+                      <ul class="txt-h3">
+                        <li><a class="menu-text" href="https://www.linkedin.com" rel="external">LinkedIn</a></li>
+                        <li><a class="menu-text" href="https://www.instagram.com" rel="external">Instagram</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </details>
+        </div>
+      </header>
+      <div class="page">
+        <main id="page">
+          <section class="page-text-wrap">
+<article class="page-text">
+<h1>/how-it-works – How sprout works</h1>
+<p>Gelinkt vanuit: de header-link HOW IT WORKS, het menu, de pill HOW IT WORKS in de steps-sectie van de homepage en de footer. Paginatitel: "How it works | sprout".</p>
+<p>Gebaseerd op dwell.au/how-it-works. Totale lengte ongeveer 12 schermhoogtes, waarvan ruim 7 voor de vastgepinde stappen. Gedeelde onderdelen volgens 00-gedeelde-onderdelen.md. De zwevende pill toont ASK FLORA | JOIN.</p>
+<h2>1. Hero</h2>
+<ul>
+<li>Paginakaart met als achtergrond een geblurde video van iemand die rustig in een moestuin werkt (half profiel, warm licht), met een donkere overlay.</li>
+<li>Drie grote lichtblauwe serif-woorden verspreid over het beeld: "how" linksboven, "sprout" rechts in het midden en "works" linksonder richting het midden.</li>
+<li>Rechts naast "works" een serif-beschrijving van drie à vier regels: "Start with one raised bed, follow the seasonal guide every week and harvest fresh food from your own garden – no experience needed."</li>
+<li>Linksonder SCROLL met lijntje; rechtsonder de mono-link HOW IT WORKS met een afspeelpijltje, die een uitlegvideo in een overlay opent.</li>
+<li>Gedrag: hetzelfde als de hero op de homepage (beeldvlak groeit uit, woorden komen na elkaar in beeld).</li>
+</ul>
+<h2>2. Step by step – intro</h2>
+<ul>
+<li>Donkere sectie in night, één schermhoogte, alles gecentreerd.</li>
+<li>Mono-label STEP BY STEP in sky, daaronder de serif-kop in sky, ca. 40 px, twee regels: "From seed / to harvest". Daaronder een serif-regel in stone, twee regels: "Four steps between where you are now and a table full of food."</li>
+<li>Vanaf het midden onder de tekst loopt een dun verticaal lichtblauw lijntje naar beneden. Tijdens het scrollen groeit het tot aan de bovenkant van het eerste stapbeeld: het verbindt de intro met de stappen.</li>
+</ul>
+<h2>3. Vier stappen (vastgepind)</h2>
+<ul>
+<li>Sectie in night van ca. 7 schermhoogtes. Het podium blijft vastgepind en elke stap krijgt ongeveer anderhalve schermhoogte scrollruimte.</li>
+<li>Indeling van het podium (gelijk aan de steps-sectie op de homepage):</li>
+<ul>
+<li>bovenaan gecentreerd het mono-label STEP BY STEP met het lijntje dat de bovenkant van het beeld raakt;</li>
+<li>midden een staand portretbeeld met afgeronde hoeken en een dunne lichte rand (ca. x 514–926, y 150–750), dat bij het binnenkomen van onderen in beeld schuift;</li>
+<li>links van het beeld de stapkop in lichtblauwe serif (ca. 36 px), drie regels verspringend uitgelijnd;</li>
+<li>rechts van het beeld de stap-uitleg in serif (ca. 20 px, chalk), vier à vijf regels;</li>
+<li>helemaal rechts een verticale stapnavigatie: vier ronde knopjes 1 t/m 4 in een smalle capsule. De actieve stap is een langwerpig wit streepje, de andere zijn kleine grijze stippen. Klikken op een knopje scrolt naar die stap.</li>
+</ul>
+</ul>
+<table>
+<thead>
+<tr><th>Stap</th><th>Kop (links)</th><th>Uitleg (rechts)</th><th>Beeld</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>choose / your / spot</td><td>Pick a sunny corner, a balcony or a strip of lawn. Six hours of sun is all a bed needs.</td><td>zonnig hoekje van een tuin met een lege houten bak</td></tr>
+<tr><td>2</td><td>plant / your / bed</td><td>Fill the bed with good soil and plant what the guide suggests for this week.</td><td>handen die zaailingen in een bak zetten</td></tr>
+<tr><td>3</td><td>tend with / the / seasons</td><td>Every week the guide tells you what to sow, water, thin or protect. A few minutes is enough.</td><td>gieter boven jonge planten</td></tr>
+<tr><td>4</td><td>harvest / and / share</td><td>Pick what's ready, keep what you need and share the rest with neighbours.</td><td>mand met verse oogst op een houten tafel</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Gedrag bij een stapwissel:</li>
+<ul>
+<li>het beeld vervaagt naar het volgende (opacity plus een lichte schaal van 1,04 naar 1, ca. 500 ms);</li>
+<li>kop en uitleg schuiven iets omhoog en faden in (ca. 400 ms);</li>
+<li>de kop wordt daarbij letter voor letter opgebouwd, zoals dwell doet;</li>
+<li>de stapnavigatie verspringt.</li>
+</ul>
+<li>Na stap 4 komt het podium los en schuift de volgende sectie van onderen over het beeld heen.</li>
+</ul>
+<h2>4. How sprout compares (vergelijkingstabel)</h2>
+<ul>
+<li>Donkere sectie in night, ca. 1,5 schermhoogtes.</li>
+<li>Linksboven:</li>
+<ul>
+<li>mono-label COMPARE in sky;</li>
+<li>serif-kop in sky, ca. 48 px: "How sprout compares";</li>
+<li>een alinea in stone (ca. 24 px, twee regels): "There's more than one way to fill your plate. See how the shop, delivery and sprout differ to find what works for you."</li>
+</ul>
+<li>Daaronder een tabel over de volle breedte met vier kolommen:</li>
+<ul>
+<li>Kolom 1 bevat de rijlabels in mono (stone, 12 px).</li>
+<li>Kolommen 2 en 4 zijn Shop en Order, met kolomkoppen in serif (ca. 32 px, stone).</li>
+<li>Kolom 3 is sprout en ligt er als verhoogde kaart bovenop: een crème kolom (chalk) met bovenaan een boog (afgeronde top), in de boog een kleine aquarelillustratie van een plantenbak, kolomkop "sprout" in bark en celtekst in moss. Deze kolom steekt boven en onder iets uit de tabel.</li>
+</ul>
+<li>Rijen zijn gegroepeerd. Elke groep heeft een tussenkop in mono (moss) en de rijen zijn gescheiden door dunne slate-lijnen.</li>
+</ul>
+<table>
+<thead>
+<tr><th>Groep</th><th>Rij</th><th>Shop</th><th>sprout</th><th>Order</th></tr>
+</thead>
+<tbody>
+<tr><td>Getting started</td><td>Upfront cost</td><td>None</td><td>One bed and soil</td><td>None</td></tr>
+<tr><td>Getting started</td><td>Time per week</td><td>A trip to the shop</td><td>About 30 minutes</td><td>A few clicks</td></tr>
+<tr><td>Getting started</td><td>Space needed</td><td>None</td><td>A sunny 2 m²</td><td>None</td></tr>
+<tr><td>Every day</td><td>Freshness</td><td>Days old</td><td>Picked today</td><td>Days old</td></tr>
+<tr><td>Every day</td><td>Packaging</td><td>Plastic trays and wraps</td><td>None</td><td>Boxes and cool packs</td></tr>
+<tr><td>Every day</td><td>Choice</td><td>What's on the shelf</td><td>What you choose to grow</td><td>What's in the box</td></tr>
+<tr><td>Looking ahead</td><td>Cost after a year</td><td>Keeps rising</td><td>Mostly seeds and compost</td><td>Keeps rising</td></tr>
+<tr><td>Looking ahead</td><td>Skills you keep</td><td>None</td><td>Growing and cooking</td><td>None</td></tr>
+<tr><td>Looking ahead</td><td>Impact</td><td>Long supply chains</td><td>Food from metres away</td><td>Delivery vans</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Gedrag: de sprout-kolom schuift bij binnenkomst iets omhoog. De rijen faden van boven naar beneden in (ca. 40 ms per rij). Bij hover over een rij krijgt die rij een iets lichtere shade-achtergrond.</li>
+</ul>
+<h2>5. Compared with buying at the shop</h2>
+<p>Hetzelfde onderdeel als de comparison-sectie op de homepage: een afgeronde kaart met de bladvideo als achtergrond, links de kop "compared with buying at the shop" met pill START YOUR GARDEN, rechts de glazen grafiekkaart met jaarknoppen 1 · 5 · 10 en de bedragen. Het gedrag is ook hetzelfde (curves tekenen in, knoppen tellen de bedragen om).</p>
+<h2>6. CTA en footer</h2>
+<p>Zoals beschreven in 00-gedeelde-onderdelen.md.</p>
+</article>
+</section>
+        </main>
+        <section id="cta" aria-labelledby="cta-heading">
+          <div id="cta-feature">
+            <div id="cta-content">
+              <h2 id="cta-heading">
+                <span class="footer-heading-line">grow </span>
+                <span class="footer-heading-line">your own </span>
+                <span class="footer-heading-line">food </span>
+              </h2>
+              <a class="button txt-lm" href="start-your-garden.html">
+                <span class="button-text">
+                  <span>Start your garden</span>
+                  <span aria-hidden="true">Start your garden</span>
+                </span>
+              </a>
+            </div>
+            <div id="cta-image">
+              <img src="assets/illustration-cta.jpg" width="600" height="380" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer id="footer" data-header="custom" data-glass-bounds="80">
+    <div id="footer-end" aria-labelledby="footer-wordmark">
+      <div id="footer-card" data-header="bark">
+        <video id="footer-video" muted loop playsinline preload="metadata" poster="assets/footer-poster.jpg" src="assets/video/footer.mp4" width="1920" height="1080"></video>
+        <div id="footer-nav">
+          <a href="index.html" id="footer-logo" aria-label="Sprout home">
+            <span class="footer-wordmark" id="footer-wordmark">sprout</span>
+          </a>
+          <nav id="footer-links" class="txt-lm" aria-label="Footer navigation">
+            <a href="about.html"><span class="button-text"><span>About</span><span aria-hidden="true">About</span></span></a>
+            <a href="how-it-works.html"><span class="button-text"><span>How it works</span><span aria-hidden="true">How it works</span></span></a>
+            <a href="start-your-garden.html"><span class="button-text"><span>Start your garden</span><span aria-hidden="true">Start your garden</span></span></a>
+            <a href="seasonal-guide.html"><span class="button-text"><span>Seasonal guide</span><span aria-hidden="true">Seasonal guide</span></span></a>
+            <a href="why-grow.html"><span class="button-text"><span>Why grow</span><span aria-hidden="true">Why grow</span></span></a>
+            <a href="faqs.html"><span class="button-text"><span>FAQs</span><span aria-hidden="true">FAQs</span></span></a>
+          </nav>
+          <div id="footer-social" class="txt-lm">
+            <a href="https://www.instagram.com/" rel="external"><span class="button-text"><span>Instagram</span><span aria-hidden="true">Instagram</span></span></a>
+            <a href="https://www.linkedin.com/" rel="external"><span class="button-text"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+          </div>
+          <p id="footer-clock" class="txt-lm">AMS NL <time id="ams-time">00:00</time></p>
+        </div>
+      </div>
+      <div id="footer-bottom" class="txt-lm" data-header="bark">
+        <p>©<span id="copyright-year">2026</span> Sprout. All rights reserved.</p>
+        <nav id="footer-legal" aria-label="Legal navigation">
+            <button type="button" data-cookie-manage="true">Cookie preferences</button>
+            <span aria-hidden="true">·</span>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <span aria-hidden="true">·</span>
+            <a href="terms-of-service.html">Terms of service</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <nav id="fab" class="txt-lm fab-hidden" aria-label="Sprout quick links">
+    <span id="fab-glass" aria-hidden="true"></span>
+    <span id="fab-links">
+      <button class="fab-action fab-ask" type="button" aria-label="Ask Flora">
+        <span class="button-text"><span>Ask Flora</span><span aria-hidden="true">Ask Flora</span></span>
+      </button>
+      <span class="fab-divider" aria-hidden="true"></span>
+      <button class="fab-action fab-primary" type="button" aria-label="Join">
+        <span class="button-text"><span>Join</span><span aria-hidden="true">Join</span></span>
+      </button>
+    </span>
+  </nav>
+
+  <div id="cookies">
+    <aside class="cookie-notice txt-ls" aria-label="Cookie preferences">
+      <span>Cookie preferences</span>
+      <button type="button" data-cookie-manage="true" aria-haspopup="dialog">
+        <span class="cookie-link"><span class="button-text"><span>Manage</span><span aria-hidden="true">Manage</span></span></span>
+      </button>
+      <button type="button" class="cookie-okay" data-cookie-accept="true">
+        <span class="button-text"><span>Okay</span><span aria-hidden="true">Okay</span></span>
+      </button>
+    </aside>
+  </div>
+
+  <div id="page-fade" aria-hidden="true"></div>
+
+<script>
+
+
+(() => {
+  const menu = document.getElementById('h-menu');
+  const toggle = document.getElementById('h-toggle');
+  const nav = document.getElementById('nav');
+  const backdrop = document.getElementById('nav-backdrop');
+  const cards = Array.from(document.querySelectorAll('.menu-card'));
+  const imgs = Array.from(document.querySelectorAll('.menu-card img'));
+  const labels = Array.from(document.querySelectorAll('.menu-card-copy'));
+
+  const unit = Math.max(1, Math.min(.0661376 * innerWidth / 100, .124069 * innerHeight / 100));
+  const navInset = 12 * unit;
+  const radiusLg = 16 * unit;
+
+  const quiet = matchMedia('print').matches ||
+    matchMedia('(forced-colors: active)').matches ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function bezier(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy;
+    const sx = cx + bx + 1;
+    const sy = cy + by + 1;
+    return function(t) {
+      // solve x(s) = t
+      let lo = 0, hi = 1;
+      for (let i = 0; i < 20; i++) {
+        const mid = (lo + hi) / 2;
+        const x = cx * mid + bx * mid * mid + sx * mid * mid * mid;
+        if (x < t) lo = mid; else hi = mid;
+      }
+      const s = (lo + hi) / 2;
+      return cy * s + by * s * s + sy * s * s * s;
+    }
+  }
+  const o6 = bezier(.19, 1, .22, 1);
+  const io2 = bezier(.45, 0, .55, 1);
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  let token = 0;
+
+  function toggleRect() {
+    const r = toggle.getBoundingClientRect();
+    return { left: r.left, top: r.top, width: r.width, height: r.height };
+  }
+
+  function toggleClip() {
+    const t = toggleRect();
+    const navRight = innerWidth - navInset;
+    const navBottom = innerHeight - navInset;
+    return {
+      top: Math.max(0, t.top - navInset),
+      right: Math.max(0, navRight - (t.left + t.width)),
+      bottom: Math.max(0, navBottom - (t.top + t.height)),
+      left: Math.max(0, t.left - navInset),
+      radius: t.width / 2,
+    };
+  }
+
+  function setClip(c) {
+    nav.style.clipPath = `inset(${c.top}px ${c.right}px ${c.bottom}px ${c.left}px round ${c.radius}px)`;
+  }
+
+  function animateClip(from, to, duration, ease, done) {
+    const t0 = performance.now();
+    const tick = () => {
+      const t = performance.now() - t0;
+      const r = clamp(t / duration, 0, 1);
+      const e = ease(r);
+      setClip({
+        top: from.top + (to.top - from.top) * e,
+        right: from.right + (to.right - from.right) * e,
+        bottom: from.bottom + (to.bottom - from.bottom) * e,
+        left: from.left + (to.left - from.left) * e,
+        radius: from.radius + (to.radius - from.radius) * e,
+      });
+      backdrop.style.setProperty('--menu-backdrop-p', clamp(e, 0, 1));
+      if (r >= 1) {
+        done();
+        return;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const openClip = toggleClip();
+  const fullClip = { top: 0, right: 0, bottom: 0, left: 0, radius: radiusLg };
+
+  toggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    ++token;
+
+    if (!menu.hasAttribute('open')) {
+      menu.setAttribute('open', '');
+      menu.classList.add('menu-fx');
+      const startClip = toggleClip();
+      if (quiet) {
+        setClip(fullClip);
+        backdrop.style.setProperty('--menu-backdrop-p', '1');
+        menu.classList.remove('menu-fx');
+        return;
+      }
+      animateClip(startClip, fullClip, 600, o6, () => {
+        setClip(fullClip);
+        backdrop.style.setProperty('--menu-backdrop-p', '1');
+        menu.classList.remove('menu-fx');
+      });
+    } else {
+      menu.classList.add('menu-closing');
+      nav.style.pointerEvents = 'none';
+      const startClip = toggleClip();
+      if (quiet) {
+        nav.style.clipPath = '';
+        backdrop.style.setProperty('--menu-backdrop-p', '0');
+        menu.removeAttribute('open');
+        menu.classList.remove('menu-closing', 'menu-fx');
+        return;
+      }
+      animateClip(fullClip, startClip, 300, io2, () => {
+        nav.style.clipPath = '';
+        nav.style.pointerEvents = '';
+        backdrop.style.setProperty('--menu-backdrop-p', '0');
+        menu.removeAttribute('open');
+        menu.classList.remove('menu-closing', 'menu-fx');
+      });
+    }
+  });
+})();
+</script>
+<script>
+
+
+
+
+
+
+(() => {
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Amsterdam',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  });
+  const timeEl = document.getElementById('ams-time');
+  const yearEl = document.getElementById('copyright-year');
+  function tick() {
+    const now = new Date();
+    timeEl.textContent = fmt.format(now);
+    timeEl.dateTime = now.toISOString();
+    yearEl.textContent = String(now.getFullYear());
+  }
+  tick();
+  setInterval(tick, 60000);
+})();
+
+(() => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const menu = document.getElementById('h-menu');
+  const videos = Array.from(document.querySelectorAll('video'));
+  const visible = new WeakSet();
+
+  function sync(video) {
+    if (reducedMotion) {
+      video.removeAttribute('autoplay');
+      video.pause();
+      return;
+    }
+    const isMenuVideo = video.dataset.menuVideo !== undefined;
+    const inView = visible.has(video);
+    if (isMenuVideo) {
+      if (menu.open && !menu.classList.contains('menu-closing') && inView) video.play().catch(() => {});
+      else video.pause();
+    } else if (inView) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
+
+  const videoIo = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+      sync(entry.target);
+    }
+  }, { rootMargin: '200px', threshold: 0 });
+  for (const v of videos) videoIo.observe(v);
+
+  menu.addEventListener('toggle', () => {
+    const menuVideo = document.querySelector('[data-menu-video]');
+    if (menuVideo) sync(menuVideo);
+  });
+
+  if (reducedMotion) {
+    for (const v of videos) sync(v);
+  }
+})();
+
+(() => {
+  const fab = document.getElementById('fab');
+  if (!fab) return;
+  const heroVisible = { v: false };
+  const creamVisible = { v: false };
+
+  function updateFab() {
+    fab.classList.toggle('fab-hidden', heroVisible.v || creamVisible.v);
+  }
+
+  const page = document.getElementById('page');
+  const firstSection = page ? page.firstElementChild : null;
+  const heroEl = firstSection && firstSection.classList.contains('page-hero') ? firstSection : null;
+  if (heroEl) {
+    heroVisible.v = true;
+    const heroIo = new IntersectionObserver((entries) => {
+      for (const e of entries) heroVisible.v = e.isIntersecting && e.intersectionRatio > 0;
+      updateFab();
+    }, { threshold: 0 });
+    heroIo.observe(heroEl);
+  }
+  updateFab();
+
+  const creamIo = new IntersectionObserver((entries) => {
+    creamVisible.v = entries.some(e => e.isIntersecting && e.intersectionRatio > 0);
+    updateFab();
+  }, { threshold: 0 });
+  const cta = document.getElementById('cta');
+  const footer = document.getElementById('footer');
+  if (cta) creamIo.observe(cta);
+  if (footer) creamIo.observe(footer);
+
+  const notice = document.querySelector('.cookie-notice');
+  let choice = null;
+  try {
+    const raw = localStorage.getItem('dwell-cookie-preferences');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.version === 1 && typeof parsed.analytics === 'boolean' && typeof parsed.marketing === 'boolean') choice = parsed;
+    }
+  } catch {}
+
+  if (choice !== null) {
+    notice.hidden = true;
+  } else {
+    notice.style.opacity = '0';
+    notice.style.transform = 'translate3d(0, 16px, 0)';
+    notice.style.transition = 'opacity .65s cubic-bezier(.33,1,.68,1), transform .65s cubic-bezier(.33,1,.68,1)';
+    notice.style.visibility = 'hidden';
+    requestAnimationFrame(() => {
+      notice.style.visibility = 'visible';
+      notice.style.opacity = '1';
+      notice.style.transform = 'translate3d(0, 0, 0)';
+    });
+    setTimeout(() => {
+      notice.style.transition = '';
+    }, 700);
+  }
+
+  function hideNotice() {
+    notice.style.transition = 'opacity .22s cubic-bezier(.45,0,.55,1), transform .22s cubic-bezier(.45,0,.55,1)';
+    notice.style.opacity = '0';
+    notice.style.transform = 'translate3d(0, 8px, 0)';
+    notice.style.visibility = 'hidden';
+    setTimeout(() => { notice.hidden = true; }, 240);
+  }
+
+  notice.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('button');
+    if (!btn) return;
+    if (btn.hasAttribute('data-cookie-accept')) {
+      try {
+        localStorage.setItem('dwell-cookie-preferences', JSON.stringify({ version: 1, analytics: true, marketing: true }));
+      } catch {}
+      hideNotice();
+    }
+  });
+})();
+</script>
+<script>
+(() => {
+  const fade = document.getElementById('page-fade');
+  if (!fade) return;
+
+  // fade in on load
+  requestAnimationFrame(() => {
+    fade.style.opacity = '0';
+  });
+
+  document.addEventListener('click', (ev) => {
+    const link = ev.target.closest('a');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href) return;
+    if (href.startsWith('#')) return;
+    if (/^https?:|^mailto:|^tel:/i.test(href)) return;
+    if (link.rel === 'external') return;
+    ev.preventDefault();
+    fade.style.opacity = '1';
+    setTimeout(() => {
+      window.location.href = href;
+    }, 300);
+  });
+})();
+
+</script>
+</body>
+</html>
